@@ -193,7 +193,6 @@ export async function getUserDetails(
     const response = await fetch("/api/auth/me", {
       method: "GET",
       headers: {
-        "Content-Type": "application/json",
         "x-username-source": String(usernameSource),
         Authorization: `Bearer ${accessToken}`,
       },
@@ -717,7 +716,6 @@ export async function getUserProfile(
     const response = await fetch("/api/auth/me/profile", {
       method: "GET",
       headers: {
-        "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
       },
     });
@@ -750,7 +748,6 @@ export async function getUserWorks(
     const response = await fetch("/api/auth/me/works", {
       method: "GET",
       headers: {
-        "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
       },
     });
@@ -785,7 +782,6 @@ export async function getUserUam(
     const response = await fetch(url, {
       method: "GET",
       headers: {
-        "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
       },
     });

@@ -5,7 +5,9 @@ import { parseBackendResponse, wafErrorResponse } from "@/lib/backend-response";
 
 export async function GET(request: NextRequest) {
   try {
-    const url = `${manualAuthConfig.ssoServerUrl}/public/users?search=19321`;
+    const queryParams = new URLSearchParams(request.url.split("?")[1]);
+    console.log("queryParams: ", queryParams);
+    const url = `${manualAuthConfig.ssoServerUrl}/public/users${queryParams.size > 0 ? "?" + queryParams.toString() : ""}`;
 
     // Sign the request
     const { timestamp, signature, nonce } = await signManualRequest(
@@ -28,7 +30,7 @@ export async function GET(request: NextRequest) {
     };
 
     const response = await fetch(
-      `${manualAuthConfig.ssoServerUrl}/public/users?search=19321`,
+      `${manualAuthConfig.ssoServerUrl}/public/users${queryParams.size > 0 ? "?" + queryParams.toString() : ""}`,
       {
         method: "GET",
         headers,

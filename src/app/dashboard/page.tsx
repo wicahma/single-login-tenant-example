@@ -145,7 +145,8 @@ export default function DashboardPage() {
     i: number,
   ) => {
     const currentRefreshToken = localStorage.getItem(storageKeys.refreshToken);
-    if (!currentRefreshToken) return;
+    const currentAccessToken = localStorage.getItem(storageKeys.accessToken);
+    if (!currentRefreshToken || !currentAccessToken) return;
 
     setSelectedWorkId(workId ?? uamAolId);
     setSelectedUamIdx(i);
@@ -179,6 +180,7 @@ export default function DashboardPage() {
 
       // 2. Use new access token to fetch UAM
       const result = await getUserUam(newTokens.accessToken);
+      // const result = await getUserUam(currentAccessToken);
       if (result.status && result.data) {
         console.log(
           "UAM API result for workId",
