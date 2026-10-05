@@ -74,14 +74,6 @@ export default function SmsResetPage() {
         setError(
           result.error || `Invalid OTP code. Attempts: ${attempts + 1}/3`,
         );
-        if (attempts >= 2) {
-          setError("Maximum attempts reached. Please request a new OTP code.");
-          setTimeout(() => {
-            setCurrentStep("phone");
-            setAttempts(0);
-            setOtpCode("");
-          }, 3000);
-        }
       }
     } catch (err) {
       setError("An error occurred. Please try again.");
@@ -95,18 +87,6 @@ export default function SmsResetPage() {
     setIsLoading(true);
     setError(null);
     setSuccessMessage(null);
-
-    if (newPassword !== confirmPassword) {
-      setError("Passwords do not match");
-      setIsLoading(false);
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      setError("Password must be at least 8 characters long");
-      setIsLoading(false);
-      return;
-    }
 
     try {
       const result = await resetPassword(

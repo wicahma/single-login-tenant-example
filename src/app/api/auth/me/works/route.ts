@@ -36,6 +36,7 @@ export async function GET(request: NextRequest) {
       "X-Signature": signature,
       "X-Key-Id": manualAuthConfig.keyId,
       "X-Nonce": nonce,
+      "Accept-Language": "id",
       Authorization: authorization,
       "x-app-id": manualAuthConfig.appIdentifier,
       "x-app-secret": manualAuthConfig.apiKey,

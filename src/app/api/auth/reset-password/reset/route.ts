@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
       "X-App-Identifier": manualAuthConfig.appIdentifier,
+      "Accept-Language": "id",
       APIKey: manualAuthConfig.apiKey,
       "X-Timestamp": timestamp,
       "X-Signature": signature,

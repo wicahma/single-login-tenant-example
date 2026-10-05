@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
       "X-App-Identifier": manualAuthConfig.appIdentifier,
       APIKey: manualAuthConfig.apiKey,
       "X-Timestamp": timestamp,
+      "Accept-Language": "id",
       "X-Signature": signature,
       "X-Key-Id": manualAuthConfig.keyId,
       "X-Nonce": nonce,

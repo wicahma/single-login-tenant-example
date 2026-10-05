@@ -23,6 +23,7 @@ export async function GET(request: NextRequest) {
         "max-age=31536000; includeSubDomains; preload",
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "SAMEORIGIN",
+      "Accept-Language": "id",
       "X-XSS-Protection": "1; mode=block",
     };
 

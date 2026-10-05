@@ -56,18 +56,6 @@ export default function EmailResetPage() {
     setError(null);
     setSuccessMessage(null);
 
-    if (newPassword !== confirmPassword) {
-      setError("Passwords do not match");
-      setIsLoading(false);
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      setError("Password must be at least 8 characters long");
-      setIsLoading(false);
-      return;
-    }
-
     try {
       const result = await resetPassword(
         passwordToken,

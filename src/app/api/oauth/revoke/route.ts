@@ -51,6 +51,7 @@ export async function POST(request: NextRequest) {
       {
         method: "POST",
         headers: {
+          "Accept-Language": "id",
           "Content-Type": "application/json",
         },
         body: JSON.stringify(params),

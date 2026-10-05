@@ -25,6 +25,7 @@ export async function POST(request: NextRequest) {
       "X-Timestamp": timestamp,
       "X-Signature": signature,
       "X-Key-Id": manualAuthConfig.keyId,
+      "Accept-Language": "id",
       "X-Nonce": nonce,
     };
 

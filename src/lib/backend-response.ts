@@ -45,6 +45,8 @@ export async function parseBackendResponse<T = any>(
 ): Promise<ParsedBackendResponse<T>> {
   const text = await response.text();
 
+  console.log("Text response: ", text);
+
   if (isHtmlResponse(text)) {
     return {
       ok: false,

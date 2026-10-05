@@ -35,6 +35,7 @@ export async function POST(request: NextRequest) {
       "Content-Type": "application/json",
       "X-App-Identifier": manualAuthConfig.appIdentifier,
       APIKey: manualAuthConfig.apiKey,
+      "Accept-Language": "id",
       "X-Timestamp": timestamp,
       "X-Signature": signature,
       "X-Key-Id": manualAuthConfig.keyId,

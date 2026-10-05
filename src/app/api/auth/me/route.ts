@@ -42,6 +42,7 @@ export async function GET(request: NextRequest) {
       "X-Nonce": nonce,
       Authorization: authorization,
       "x-username-source": usernameSource,
+      "Accept-Language": "id",
     };
 
     console.log("Request Headers:", headers);

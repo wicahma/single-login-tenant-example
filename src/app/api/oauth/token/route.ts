@@ -74,6 +74,7 @@ export async function POST(request: NextRequest) {
           "Content-Type": "application/json",
           "Strict-Transport-Security":
             "max-age=31536000; includeSubDomains; preload",
+          "Accept-Language": "id",
           "X-Content-Type-Options": "nosniff",
           "X-Frame-Options": "SAMEORIGIN",
           "X-XSS-Protection": "1; mode=block",
