@@ -189,7 +189,7 @@ export interface PasswordResetRequest {
   reNewPassword: string;
 }
 
-export type ResetProvider = "email" | "sms" | "email-otp";
+export type ResetProvider = "email" | "sms" | "email-otp" | "berichat";
 
 export interface PasswordResetEmailOtpRequest {
   email: string;
@@ -201,6 +201,21 @@ export interface PasswordResetEmailOtpResponse {
 }
 
 export interface ValidateEmailOtpResponse {
+  message: string;
+  passwordToken: string;
+  tokenExpiresInMinutes: number;
+}
+
+export interface PasswordResetBerichatOtpRequest {
+  email: string;
+}
+
+export interface PasswordResetBerichatOtpResponse {
+  message: string;
+  expiresInMinutes: number;
+}
+
+export interface ValidateBerichatOtpResponse {
   message: string;
   passwordToken: string;
   tokenExpiresInMinutes: number;

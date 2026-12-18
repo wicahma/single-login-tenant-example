@@ -7,11 +7,15 @@ import { Header } from "@/components/organisms";
 export default function ResetPasswordPage() {
   const router = useRouter();
 
-  const handleMethodSelect = (method: "email" | "sms" | "email-otp") => {
+  const handleMethodSelect = (
+    method: "email" | "sms" | "email-otp" | "berichat",
+  ) => {
     if (method === "email") {
       router.push("/reset-password/email");
     } else if (method === "sms") {
       router.push("/reset-password/sms");
+    } else if (method === "berichat") {
+      router.push("/reset-password/berichat");
     } else {
       router.push("/reset-password/email-otp");
     }
@@ -107,6 +111,35 @@ export default function ResetPasswordPage() {
                     </h3>
                     <p className="text-sm text-gray-600">
                       Receive an OTP code via email
+                    </p>
+                  </div>
+                </div>
+              </button>
+
+              <button
+                onClick={() => handleMethodSelect("berichat")}
+                className="w-full p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors text-left"
+              >
+                <div className="flex items-center">
+                  <svg
+                    className="w-8 h-8 text-blue-600 mr-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                    />
+                  </svg>
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      Reset via Berichat OTP
+                    </h3>
+                    <p className="text-sm text-gray-600">
+                      Receive an OTP code via Berichat
                     </p>
                   </div>
                 </div>

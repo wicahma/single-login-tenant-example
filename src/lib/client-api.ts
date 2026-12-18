@@ -14,6 +14,8 @@ import {
   ValidateSmsOtpResponse,
   ValidateEmailOtpResponse,
   PasswordResetEmailOtpResponse,
+  PasswordResetBerichatOtpResponse,
+  ValidateBerichatOtpResponse,
   ResetProvider,
   UserProfileData,
   UserWorkInfo,
@@ -863,6 +865,66 @@ export async function validateEmailOtp(
     };
   } catch (error) {
     console.error("[ClientAPI] Email OTP validation failed:", error);
+    return { status: false, error: (error as Error).message };
+  }
+}
+
+export async function sendPasswordResetBerichat(
+  email: string,
+): Promise<ApiResponse<PasswordResetBerichatOtpResponse>> {
+  try {
+    const response = await fetch("/api/auth/reset-password/berichat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: encryptAES(email) }),
+    });
+    const data = await response.json();
+    if (!response.ok)
+      throw new Error(data.message || "Failed to send Berichat OTP");
+    console.log("[ClientAPI] Fetched Berichat OTP reset data:", data);
+    return {
+      status: true,
+      data: {
+        message: data.data?.message || data.message,
+        expiresInMinutes: data.data?.expiresInMinutes,
+      },
+    };
+  } catch (error) {
+    console.error("[ClientAPI] Send Berichat OTP failed:", error);
+    return { status: false, error: (error as Error).message };
+  }
+}
+
+export async function validateBerichatOtp(
+  email: string,
+  otpCode: string,
+): Promise<ApiResponse<ValidateBerichatOtpResponse>> {
+  try {
+    const response = await fetch(
+      "/api/auth/reset-password/berichat/validate",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: encryptAES(email),
+          otpCode: encryptAES(otpCode),
+        }),
+      },
+    );
+    const data = await response.json();
+    console.log("[ClientAPI] Fetched Berichat OTP validation data:", data);
+    if (!response.ok)
+      throw new Error(data.message || "Berichat OTP validation failed");
+    return {
+      status: true,
+      data: {
+        message: data.data.message,
+        passwordToken: data.data.passwordToken,
+        tokenExpiresInMinutes: data.data.tokenExpiresInMinutes,
+      },
+    };
+  } catch (error) {
+    console.error("[ClientAPI] Berichat OTP validation failed:", error);
     return { status: false, error: (error as Error).message };
   }
 }
